@@ -298,24 +298,32 @@
         </div>
       </section>
 
-      <!-- ===== TEMPORARY: Storytellers presale promo — remove this whole block (through END TEMPORARY) when presale ends ===== -->
-      <section class="section section--alt" id="storytellers" style="scroll-margin-top:80px;">
+      <!-- ===== TEMPORARY: Storytellers presale hero — remove this whole block (through END TEMPORARY) when presale ends ===== -->
+      <section id="storytellers" aria-label="Storytellers digital film presale" style="scroll-margin-top:80px;">
         <style>
-          #storytellers .st-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-8,48px); align-items:center; max-width:1100px; margin:0 auto; }
-          #storytellers .st-video { position:relative; padding-top:75%; border-radius:8px; overflow:hidden; background:#0a0a0a; }
-          #storytellers .st-video iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
-          @media (max-width:800px) { #storytellers .st-grid { grid-template-columns:1fr; } }
+          #storytellers { position:relative; width:100%; min-height:80vh; overflow:hidden; background:#0a0a0a; display:flex; align-items:flex-end; }
+          #storytellers .st-bg { position:absolute; inset:0; z-index:0; overflow:hidden; }
+          /* source video is 4:3 — size it to cover the hero at any screen shape */
+          #storytellers .st-bg iframe { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border:0; pointer-events:none;
+            height:max(75vw,80vh); width:max(100vw,106.67vh); }
+          #storytellers .st-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(10,9,8,.85) 0%, rgba(10,9,8,.35) 55%, rgba(10,9,8,.15) 100%); }
+          #storytellers .st-content { position:relative; z-index:2; width:100%; max-width:1100px; margin:0 auto; padding:var(--space-12,64px) clamp(20px,5vw,48px); color:#F2EDE4; }
+          #storytellers .st-label { font-size:var(--text-xs); letter-spacing:.18em; text-transform:uppercase; color:#C8A96A; margin:0 0 12px; }
+          #storytellers h2 { font-family:var(--font-display); font-size:clamp(2.5rem,7vw,5rem); line-height:1.05; margin:0 0 16px; color:#F2EDE4; }
+          #storytellers .st-sub { max-width:560px; font-size:var(--text-base); line-height:1.6; margin:0; color:#F2EDE4; }
+          #storytellers .st-about { color:#F2EDE4; text-decoration:underline; margin-left:var(--space-4); }
         </style>
-        <div class="st-grid fade-in">
-          <div class="st-video">
-            <iframe src="https://player.vimeo.com/video/1252788129?autopause=0&amp;player_id=0&amp;app_id=58479&amp;dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Storytellers — DNA Performance Productions and Flex Performing Arts"></iframe>
-          </div>
-          <div>
-            <p class="section-label">DNA Performance Productions Presents · Digital Film Presale</p>
-            <h2 class="section-title">Storytellers</h2>
-            <p class="section-subtitle">A holiday tradition from Flex Performing Arts, celebrating 5 magical years. Live December 4–6. Pre-order the digital film and relive every moment of the story.</p>
-            <a href="https://tawhaowhaostories.pixieset.com/payment/storytellers-digital-film-preorder" target="_blank" rel="noopener noreferrer" class="hero-cta" style="margin-top:var(--space-4);display:inline-flex;">Pre-Order Storytellers →</a>
-            <a href="https://www.flexperformingarts.com/storytellers" target="_blank" rel="noopener noreferrer" style="margin-left:var(--space-4);display:inline-block;margin-top:var(--space-4);text-decoration:underline;">About the show</a>
+        <div class="st-bg" aria-hidden="true">
+          <iframe src="https://player.vimeo.com/video/1252788129?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="Storytellers — DNA Performance Productions and Flex Performing Arts"></iframe>
+        </div>
+        <div class="st-shade"></div>
+        <div class="st-content">
+          <p class="st-label">DNA Performance Productions Presents · Digital Film Presale</p>
+          <h2>Storytellers</h2>
+          <p class="st-sub">A holiday tradition from Flex Performing Arts, celebrating 5 magical years. Live December 4–6. Pre-order the digital film and relive every moment of the story.</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4);margin-top:var(--space-5);">
+            <a href="https://tawhaowhaostories.pixieset.com/payment/storytellers-digital-film-preorder" target="_blank" rel="noopener noreferrer" class="hero-cta">Pre-Order Storytellers →</a>
+            <a href="https://www.flexperformingarts.com/storytellers" target="_blank" rel="noopener noreferrer" class="st-about" style="margin-left:0;">About the show</a>
           </div>
         </div>
       </section>
