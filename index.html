@@ -141,6 +141,7 @@
         <a href="/senior-portraits/" data-page="seniors">Senior Experience</a>
         <a href="/weddings/">Weddings</a>
         <a href="/friday-night-stories/">Friday Night Stories</a>
+        <a href="#storytellers" onclick="showPage('home'); setTimeout(function(){document.getElementById('storytellers').scrollIntoView({behavior:'smooth'});},50); return false;" style="color:var(--color-primary);font-weight:600;"><!-- TEMPORARY -->Storytellers</a>
         <a href="/blog/">Stories</a>
         <a href="#portraits" onclick="showPage('portraits'); return false;" data-page="portraits">Portraits</a>
         <a href="#motion" onclick="showPage('motion'); return false;" data-page="motion">Sports & Performance</a>
@@ -172,6 +173,7 @@
     <a href="/senior-portraits/">Senior Experience</a>
     <a href="/weddings/" onclick="closeMobile()">Weddings</a>
     <a href="/friday-night-stories/" onclick="closeMobile()">Friday Night Stories</a>
+    <a href="#storytellers" onclick="showPage('home'); closeMobile(); setTimeout(function(){document.getElementById('storytellers').scrollIntoView({behavior:'smooth'});},50); return false;" style="color:var(--color-primary);font-weight:600;"><!-- TEMPORARY -->Storytellers</a>
     <a href="/blog/" onclick="closeMobile()">Stories</a>
     <a href="#portraits" onclick="showPage('portraits'); closeMobile(); return false;">Portraits</a>
     <a href="#motion" onclick="showPage('motion'); closeMobile(); return false;">Sports & Performance</a>
@@ -295,6 +297,29 @@
           </div>
         </div>
       </section>
+
+      <!-- ===== TEMPORARY: Storytellers presale promo — remove this whole block (through END TEMPORARY) when presale ends ===== -->
+      <section class="section section--alt" id="storytellers" style="scroll-margin-top:80px;">
+        <style>
+          #storytellers .st-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-8,48px); align-items:center; max-width:1100px; margin:0 auto; }
+          #storytellers .st-video { position:relative; padding-top:75%; border-radius:8px; overflow:hidden; background:#0a0a0a; }
+          #storytellers .st-video iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+          @media (max-width:800px) { #storytellers .st-grid { grid-template-columns:1fr; } }
+        </style>
+        <div class="st-grid fade-in">
+          <div class="st-video">
+            <iframe src="https://player.vimeo.com/video/1252788129?autopause=0&amp;player_id=0&amp;app_id=58479&amp;dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Storytellers — DNA Performance Productions and Flex Performing Arts"></iframe>
+          </div>
+          <div>
+            <p class="section-label">DNA Performance Productions Presents · Digital Film Presale</p>
+            <h2 class="section-title">Storytellers</h2>
+            <p class="section-subtitle">A holiday tradition from Flex Performing Arts, celebrating 5 magical years. Live December 4–6. Pre-order the digital film and relive every moment of the story.</p>
+            <a href="https://tawhaowhaostories.pixieset.com/payment/storytellers-digital-film-preorder" target="_blank" rel="noopener noreferrer" class="hero-cta" style="margin-top:var(--space-4);display:inline-flex;">Pre-Order Storytellers →</a>
+            <a href="https://www.flexperformingarts.com/storytellers" target="_blank" rel="noopener noreferrer" style="margin-left:var(--space-4);display:inline-block;margin-top:var(--space-4);text-decoration:underline;">About the show</a>
+          </div>
+        </div>
+      </section>
+      <!-- ===== END TEMPORARY ===== -->
 
       <!-- Services Overview -->
       <section class="section" id="services" style="scroll-margin-top:80px;">
