@@ -124,6 +124,8 @@
     gtag('js', new Date());
     gtag('config', 'G-NL9075LYZ2');
   </script>
+  <link rel="preconnect" href="https://player.vimeo.com">
+  <link rel="preconnect" href="https://f.vimeocdn.com" crossorigin>
 </head>
 <body>
 
@@ -314,8 +316,19 @@
           #storytellers .st-about { color:#F2EDE4; text-decoration:underline; margin-left:var(--space-4); }
         </style>
         <div class="st-bg" aria-hidden="true">
-          <iframe src="https://player.vimeo.com/video/1252795047?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="Storytellers — DNA Performance Productions and Flex Performing Arts"></iframe>
+          <iframe id="stVideo" data-src="https://player.vimeo.com/video/1252795047?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;dnt=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="Storytellers — DNA Performance Productions and Flex Performing Arts"></iframe>
         </div>
+        <script>
+          /* Load the Storytellers video only when it is near the viewport */
+          (function () {
+            var f = document.getElementById('stVideo');
+            if (!f) return;
+            function go() { if (!f.src) f.src = f.getAttribute('data-src'); }
+            if (!('IntersectionObserver' in window)) { go(); return; }
+            var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '800px 0px' });
+            io.observe(document.getElementById('storytellers'));
+          })();
+        </script>
         <div class="st-shade"></div>
         <div class="st-content">
           <p class="st-label">DNA Performance Productions Presents · Digital Film Presale</p>
