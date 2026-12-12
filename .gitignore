@@ -1,0 +1,4 @@
+# Music files converted for video editing - never publish
+*.wav
+
+.DS_Store

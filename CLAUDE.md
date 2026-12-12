@@ -71,3 +71,7 @@ Every page has: canonical URL, Open Graph tags, Twitter Card tags, and Schema.or
 3. Use the dark cinematic palette tokens (`--bg: #141210`, `--gold: #C8A96A`, `--light: #F2EDE4`).
 4. Add full SEO head: `<title>`, `<meta name="description">`, canonical, OG tags, Schema.org JSON-LD.
 5. Add the URL to `sitemap.xml`.
+
+## Serverless function (films hub)
+
+`functions/api/films.js` is a Cloudflare Pages Function (`GET /api/films`) that reads the Vimeo library server-side and feeds `/films/` (and the older `/weddings/films/`). A video is returned only if tagged `weddings`, `seniors` or `events`. Pages deploys `/functions` automatically — still no build step. Env vars (Cloudflare Pages settings, never committed): `VIMEO_TOKEN` (secret), plus `VIMEO_FOLDER_ID` or `VIMEO_SHOWCASE_ID`. Unconfigured → returns an empty list and the page uses its built-in sample `FILMS` array. Vimeo tags `films`/`first48`/`reels`/`featured` pick the shelf; description lines `Couple:` / `Venue:` fill the card. Python's `http.server` doesn't run functions (page uses the fallback locally); use `npx wrangler pages dev .` to test them.
