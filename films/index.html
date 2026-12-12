@@ -205,16 +205,15 @@
     .chooser { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 7rem var(--gutter) 3rem; max-width: 1400px; margin: 0 auto; text-align: center; }
     .chooser h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 2.5rem; }
     .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-    .tile { position: relative; aspect-ratio: 3/4; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: var(--card) center / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; text-align: left; transition: transform .4s, border-color .3s, box-shadow .4s; }
+    .tile { position: relative; aspect-ratio: 4/3; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: var(--card) center / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; text-align: left; transition: transform .4s, border-color .3s, box-shadow .4s; }
     .tile::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,7,.92), rgba(10,8,7,.1) 65%); }
     .tile:hover, .tile:focus-visible { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,.55); }
     .tile strong, .tile span { position: relative; z-index: 2; }
-    /* video tiles: each clip is sized to cover the tile; default 4:3, .is-wide for 16:9 */
+    /* video tiles: 16:9 clips sized to cover the tile, scaled up a little so no edges show */
     .tile { container-type: size; }
     .tile::before { z-index: 1; }
-    .tile iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 0; pointer-events: none; z-index: 0;
-      width: max(100cqw, 133.34cqh); height: max(75cqw, 100cqh); }
-    .tile iframe.is-wide { width: max(100cqw, 177.78cqh); height: max(56.25cqw, 100cqh); }
+    .tile iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.15); border: 0; pointer-events: none; z-index: 0;
+      width: max(100cqw, 177.78cqh); height: max(56.25cqw, 100cqh); }
     .tile strong { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
     .tile span { font-size: .8rem; color: rgba(242,237,228,.65); margin-top: .35rem; }
     @media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } .tile { aspect-ratio: 16/9; } }
@@ -392,7 +391,7 @@
       more: ['Wedding collections', '/weddings/'], cta: 'Tell me about your wedding',
       rows: [['films', 'Wedding Films', 'Full cinematic highlight films'], ['first48', 'The First 48', 'Early teasers'], ['reels', 'Reels', 'Vertical, made for your phone']] },
     seniors: { name: 'Senior Memory Films', tag: 'Video and photo, one story', image: '/assets/senior-coastal.jpg',
-      clip: { wide: true, src: 'https://iframe.mediadelivery.net/embed/635710/c068873c-3bc0-4ec9-af8d-fd70dedf6e2b?autoplay=true&loop=true&muted=true&preload=true&controls=false&background=true' },
+      clip: { src: 'https://iframe.mediadelivery.net/embed/635710/c068873c-3bc0-4ec9-af8d-fd70dedf6e2b?autoplay=true&loop=true&muted=true&preload=true&controls=false&background=true' },
       title: 'Their senior year, <em>in motion.</em>', desc: 'A Senior Memory Film combines video and photography into one story.',
       more: ['What is a Memory Film?', '/blog/what-is-a-senior-memory-film.html'], cta: 'Book a senior session',
       rows: [['films', 'Memory Films', 'Video and photo together'], ['reels', 'Reels', 'Short and vertical']] },
@@ -435,7 +434,7 @@
     /* ---- chooser ---- */
     Object.keys(SECTIONS).forEach(function (k) {
       var S = SECTIONS[k], a = document.createElement('a');
-      a.className = 'tile'; a.href = '#' + k; a.style.backgroundImage = "url('" + S.image + "')";
+      a.className = 'tile'; a.href = '#' + k; a.style.backgroundImage = "url('" + S.image + "')"; a.style.backgroundPosition = 'center 30%';
       a.innerHTML = '<strong>' + esc(S.name) + '</strong><span>' + esc(S.tag) + '</span>';
       $('tiles').appendChild(a);
     });
@@ -448,7 +447,7 @@
         if (!on) { if (v) v.remove(); return; }
         if (v || still || !clip) return;
         v = document.createElement('iframe');
-        v.src = clip.src; if (clip.wide) v.className = 'is-wide'; v.allow = 'autoplay'; v.tabIndex = -1; v.title = 'Background clip';
+        v.src = clip.src; v.allow = 'autoplay'; v.tabIndex = -1; v.title = 'Background clip';
         v.setAttribute('aria-hidden', 'true');
         t.insertBefore(v, t.firstChild);
       });
